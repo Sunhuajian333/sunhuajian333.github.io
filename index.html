@@ -15,10 +15,10 @@
     <script type="module" src="/assets/about-experience.js"></script>
     <script type="module" src="/assets/contact-card.js?v=contact-direct-modal"></script>
     <script type="module" src="/assets/reveal-feather.js?v=circle"></script>
-    <script type="module" src="/assets/xiangliao.js"></script>
+    <script type="module" src="/assets/xiangliao.js?v=motion"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CROy13IS.css">
     <link rel="stylesheet" href="/assets/experience-overrides.css">
-    <link rel="stylesheet" href="/assets/xiangliao.css">
+    <link rel="stylesheet" href="/assets/xiangliao.css?v=motion">
     <style>
       /* Keep the designer's silhouette clear in the new opening. */
       #hero .hero-copy { top: max(116px, 20vh); bottom: auto; }
@@ -83,11 +83,22 @@
       </section>
 
       <section id="xiangliao" aria-labelledby="xl-title">
-        <div class="xl-content">
-          <div class="xl-top"><span>DIGITAL EXPERIENCE</span><a href="#categories">我的设计栏目　↓</a></div>
-          <h2 id="xl-title">向料官网改版</h2>
-          <p class="xl-intro">从一碗面开始，选口味、看配料，再走进生产车间。</p>
-          <div id="mainPlayer"></div>
+        <header class="showcase-head">
+          <div><p class="section-kicker">Xiangliao / Digital experience</p><h2 id="xl-title">向料官网改版</h2></div>
+          <p>从一碗小面到透明工厂<br />网页设计 · 交互动效 · 前端开发</p>
+        </header>
+        <div id="mainPlayer">
+          <div class="xl-film glass">
+            <video aria-label="向料官网交互动效" muted playsinline loop preload="none" poster="media/cpymcs.webp" src="media/xiangliao.mp4"></video>
+            <div class="xl-actions">
+              <button class="glass xl-play" type="button" aria-label="播放视频">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              </button>
+              <button class="glass xl-full" type="button" aria-label="全屏播放"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+              <a class="glass xl-link" target="_blank" rel="noopener" href="https://cqxiangliao.com/xmtl">访问官网 <b>↗</b></a>
+            </div>
+          </div>
+          <div class="xl-tabs" role="group" aria-label="视频章节"></div>
         </div>
       </section>
 

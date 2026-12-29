@@ -1,36 +1,81 @@
 (()=>{
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const pages=[
- ['xmtl','重庆小面',0,'拨动桶盖切换八种口味。继续下滑，从一碗面走进辣椒和花椒的产地。'],
- ['cpymcs','全部产品',204/30,'先选想吃的那一碗，再按品类找调料。红、紫两组主色把招牌系列分开。'],
- ['ltsc','老坛酸菜',409/30,'包装留在中央，背景、配料和口味名称一起换色。往下翻，看到坛泡与制作工艺。'],
- ['gc','透明工厂',623/30,'越过厂房外景，看车间里的灌装与包装，再沿着麻、辣、香三条线索追溯原料。']
-]
-function stamp(t){return '00:'+String(Math.round(t)).padStart(2,'0')}
-function site(i){return 'https://cqxiangliao.com/'+pages[i][0]}
-function player(container){
- container.innerHTML='<div class="player"><video aria-label="向料官网交互录屏" preload="none" muted playsinline poster="media/cpymcs.webp" src="media/xiangliao.mp4"></video><button class="launch" aria-label="播放向料官网动效合集"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21z" fill="currentColor"/></svg></span><small>播放官网动效　 00:28</small></button></div><div class="chapters" aria-label="选择官网视频章节">'+pages.map(([slug,title,t],i)=>'<button data-ch="'+i+'"><span class="timer">'+stamp(t)+'</span><b>'+title+'</b></button>').join('')+'</div><div class="playerInfo"><p></p><a target="_blank" rel="noopener">访问官网 ↗</a></div>'
- const v=$('video',container),btn=$('.launch',container),links=$$('.chapters button',container)
- let active=-1
- function mark(i){
-  if(i===active)return;active=i
-  links.forEach((el,j)=>{el.classList.toggle('on',i===j);el.setAttribute('aria-pressed',i===j)})
-  $('.playerInfo p',container).textContent=pages[i][3]
-  $('.playerInfo a',container).href=site(i)
- }
- function play(i){
-  mark(i);btn.hidden=true;v.controls=true
-  v.currentTime=pages[i][2]+.012
-  v.play().catch(()=>{if(v.paused)btn.hidden=false})
- }
- btn.onclick=()=>play(0)
- links.forEach((el,i)=>el.onclick=()=>play(i))
- v.ontimeupdate=()=>mark(pages.reduce((a,pg,i)=>pg[2]<=v.currentTime+.002?i:a,0))
- v.onended=()=>{btn.hidden=false;v.controls=false;mark(0);v.load()}
- v.onplay=()=>{btn.hidden=true;v.controls=true}
- mark(0)
-}
-player($('#mainPlayer'))
-new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)$('video',e.target).pause()}),{threshold:0}).observe($('#mainPlayer'))
-
-})();
+  const root = document.getElementById('xiangliao')
+  const player = root.querySelector('#mainPlayer')
+  const video = player.querySelector('video')
+  const play = player.querySelector('.xl-play')
+  const full = player.querySelector('.xl-full')
+  const link = player.querySelector('a')
+  const tabs = player.querySelector('.xl-tabs')
+  const pages = [
+    ['xmtl','重庆小面',0],
+    ['cpymcs','全部产品',204/30],
+    ['ltsc','老坛酸菜',409/30],
+    ['gc','透明工厂',623/30]
+  ]
+  let visible=false, stopped=false, current=-1, frame=0
+  video.muted=true
+  function sync(){
+    if((visible || document.fullscreenElement===player || video.webkitDisplayingFullscreen) && !document.hidden && !stopped){
+      video.play().catch(()=>{})
+    }else video.pause()
+  }
+  const buttons=pages.map(([slug,name,time],index)=>{
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.innerHTML='<img src="media/'+slug+'.webp" alt=""><span><b>0'+(index+1)+'</b>'+name+'</span>'
+    btn.onclick=()=>{
+      video.currentTime=time+.012
+      stopped=false
+      update()
+      sync()
+    }
+    tabs.append(btn)
+    return btn
+  })
+  function update(){
+    const t=video.currentTime
+    const i=pages.reduce((n,p,j)=>t>=p[2]?j:n,0)
+    if(i!==current){
+      current=i
+      buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
+      link.href='https://cqxiangliao.com/'+pages[i][0]
+      link.setAttribute('aria-label','访问官网 · '+pages[i][1])
+    }
+    const end=pages[i+1]?.[2] || video.duration || 28.17
+    buttons[i].style.setProperty('--elapsed',String(Math.min(1,(t-pages[i][2])/(end-pages[i][2]))))
+  }
+  function tick(){
+    update()
+    if(!video.paused)frame=requestAnimationFrame(tick)
+  }
+  function state(){
+    cancelAnimationFrame(frame)
+    play.classList.toggle('playing',!video.paused)
+    play.setAttribute('aria-label',video.paused?'播放视频':'暂停视频')
+    tick()
+  }
+  play.onclick=video.onclick=()=>{stopped=!video.paused;sync()}
+  video.onplay=video.onpause=state
+  video.onseeked=update
+  full.onclick=()=>{
+    if(document.fullscreenElement===player)document.exitFullscreen()
+    else if(player.requestFullscreen)player.requestFullscreen().catch(()=>video.webkitEnterFullscreen?.())
+    else video.webkitEnterFullscreen?.()
+  }
+  document.addEventListener('fullscreenchange',()=>{
+    full.setAttribute('aria-label',document.fullscreenElement===player?'退出全屏':'全屏播放')
+    sync()
+  })
+  document.addEventListener('visibilitychange',sync)
+  root.classList.add('xl-ready')
+  new IntersectionObserver(([e],observer)=>{
+    if(!e.isIntersecting)return
+    root.classList.add('xl-in')
+    observer.disconnect()
+  }).observe(root)
+  new IntersectionObserver(([e])=>{
+    visible=e.isIntersecting && e.intersectionRatio>=.15
+    sync()
+  },{threshold:[0,.15]}).observe(video)
+  update()
+})()
