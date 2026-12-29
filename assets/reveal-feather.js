@@ -1,3 +1,4 @@
+(()=>{
 const reveal = document.querySelector('#centerReveal');
 const hero = document.querySelector('#hero');
 
@@ -9,17 +10,18 @@ if (reveal && hero) {
     frame = 0;
     const range = Math.max(1, hero.offsetHeight - window.innerHeight);
     const pageProgress = clamp(window.scrollY / range);
-    const rawReveal = clamp((pageProgress - 0.52) / 0.48);
-    const revealProgress = Math.pow(rawReveal, 1.45);
-    const cut = 50 * (1 - revealProgress);
-    const clip = `inset(0 ${cut}% round 0px)`;
-
-    reveal.style.setProperty('--reveal-cut', `${cut}%`);
-    reveal.style.clipPath = clip;
-    reveal.style.webkitClipPath = clip;
-    reveal.style.opacity = revealProgress > 0.001 ? '1' : '0';
-    reveal.style.transform = `scale(${0.965 + revealProgress * 0.035})`;
-    reveal.setAttribute('aria-hidden', revealProgress < 0.95 ? 'true' : 'false');
+    const q = clamp((pageProgress - .475) / .47);
+    const radius = Math.hypot(reveal.clientWidth, reveal.clientHeight) / 2;
+    const edge = Math.min(48, radius * .05);
+    const r = (radius + edge + 2) * (.35 * q + .65 * q*q*(3-2*q));
+    reveal.style.setProperty('--outer', r + 'px');
+    reveal.style.setProperty('--inner', (r - Math.min(edge, r * .46)) + 'px');
+    reveal.style.opacity = q ? '1' : '0';
+    reveal.style.setProperty('--blur', Math.min(edge, r*.46) + 'px');
+    reveal.style.setProperty('--rim', Math.sin(q*Math.PI));
+    reveal.inert = pageProgress < .76;
+    reveal.style.pointerEvents = reveal.inert ? 'none' : 'auto';
+    reveal.setAttribute('aria-hidden', String(reveal.inert));
   };
 
   const schedule = () => {
@@ -30,3 +32,5 @@ if (reveal && hero) {
   window.addEventListener('resize', schedule, { passive: true });
   schedule();
 }
+
+})();

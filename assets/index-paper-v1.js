@@ -48,9 +48,10 @@
     nav.classList.toggle('solid', window.scrollY > 80);
     top?.classList.toggle('visible', window.scrollY > window.innerHeight * 0.72);
     // reveal-feather.js owns the central mask.
-    const reveal = clamp((p - 0.646376811594203) / 0.353623188405797);
-    revealCopy.style.opacity = String(clamp((reveal - 0.28) / 0.42));
-    revealCopy.style.transform = 'translateY(' + (32 * (1 - reveal)) + 'px)';
+    const phase = clamp((p - .568) / .213);
+    const reveal = phase * phase * (3 - 2 * phase);
+    revealCopy.style.opacity = String(reveal);
+    revealCopy.style.transform = 'translateY(' + (15 * (1 - reveal)) + 'px) scale(' + (.96 + .04*reveal) + ')';
   }
   function schedule() {
     if (!pending) pending = requestAnimationFrame(update);
