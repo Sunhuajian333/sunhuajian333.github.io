@@ -42,7 +42,7 @@
       link.href='https://cqxiangliao.com/'+pages[i][0]
       link.setAttribute('aria-label','访问官网 · '+pages[i][1])
     }
-    const end=pages[i+1]?.[2] || video.duration || 38.47
+    const end=pages[i+1]?.[2] || video.duration || 40.3
     buttons[i].style.setProperty('--elapsed',String(Math.min(1,(t-pages[i][2])/(end-pages[i][2]))))
   }
   function tick(){
