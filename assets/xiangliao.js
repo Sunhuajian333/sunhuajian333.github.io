@@ -10,7 +10,8 @@
     ['xmtl','重庆小面',0],
     ['cpymcs','全部产品',244/30],
     ['ltsc','老坛酸菜',449/30],
-    ['gc','透明工厂',662/30]
+    ['gc','透明工厂',662/30],
+    ['gyxl','关于向料',884/30]
   ]
   let visible=false, stopped=false, current=-1, frame=0
   video.muted=true
@@ -41,7 +42,7 @@
       link.href='https://cqxiangliao.com/'+pages[i][0]
       link.setAttribute('aria-label','访问官网 · '+pages[i][1])
     }
-    const end=pages[i+1]?.[2] || video.duration || 29.47
+    const end=pages[i+1]?.[2] || video.duration || 38.47
     buttons[i].style.setProperty('--elapsed',String(Math.min(1,(t-pages[i][2])/(end-pages[i][2]))))
   }
   function tick(){

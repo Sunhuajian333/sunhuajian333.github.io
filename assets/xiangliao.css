@@ -34,7 +34,7 @@
 #xiangliao .xl-tabs button{
   border:1px solid transparent;background:transparent;border-radius:16px;padding:5px;
   display:flex;align-items:center;gap:10px;text-align:left;color:#ffffffa6;font-size:11px;
-  width:clamp(135px,11vw,162px);position:relative;overflow:hidden;
+  width:clamp(126px,10vw,156px);position:relative;overflow:hidden;
 }
 #xiangliao .xl-tabs img{width:47%;aspect-ratio:1.55;object-fit:cover;border-radius:10px;filter:brightness(.78);transition:filter .35s}
 #xiangliao .xl-tabs b{font:300 16px/1.1 var(--serif);display:block;color:#e7c68d;margin-bottom:3px}
@@ -44,7 +44,7 @@
 #xiangliao :focus-visible{outline:2px solid white;outline-offset:2px}
 #mainPlayer:fullscreen{width:100%;height:100%;display:grid;place-items:center;background:black}
 #mainPlayer:fullscreen .xl-film{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-@media(max-width:1020px),(max-height:680px){
+@media(max-width:1060px),(max-height:745px){
  #xiangliao .showcase-head,#mainPlayer{width:min(1380px,100%)}
  #xiangliao .xl-tabs{position:relative;bottom:auto;right:auto;margin-top:12px}
  #xiangliao .xl-tabs button{flex:1}
@@ -52,7 +52,7 @@
  #xiangliao .xl-actions{left:16px;bottom:16px}
  #mainPlayer:fullscreen{grid-template-rows:minmax(0,1fr) auto}
 }
-@media(max-width:720px){
+@media(max-width:785px){
  #xiangliao{padding:96px 14px 40px}
  #xiangliao .showcase-head{margin-bottom:24px}
  #xiangliao h2{font-size:min(12vw,64px)}
@@ -63,7 +63,7 @@
  #xiangliao .xl-actions b{width:24px;height:24px;font-size:13px}
  #xiangliao svg{width:14px;height:14px}
  #xiangliao .xl-tabs{gap:3px;padding:4px;border-radius:17px;margin-top:9px}
- #xiangliao .xl-tabs button{padding:4px 3px 8px;flex-direction:column;gap:6px;font-size:clamp(10px,2.7vw,13px);border-radius:13px;min-width:0}
+ #xiangliao .xl-tabs button{padding:4px 3px 8px;flex-direction:column;gap:6px;font-size:clamp(10px,2.7vw,13px);border-radius:13px;min-width:0;white-space:nowrap}
  #xiangliao .xl-tabs img{width:100%;max-width:none;aspect-ratio:1.78;border-radius:9px}
  #xiangliao .xl-tabs b{display:none}
 }
