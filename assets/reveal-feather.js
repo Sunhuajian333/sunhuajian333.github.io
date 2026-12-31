@@ -8,8 +8,7 @@ if (reveal && hero) {
 
   const update = () => {
     frame = 0;
-    const range = Math.max(1, hero.offsetHeight - window.innerHeight);
-    const pageProgress = clamp(window.scrollY / range);
+    const pageProgress = window.heroProgress(hero);
     const q = clamp((pageProgress - .475) / .47);
     const radius = Math.hypot(reveal.clientWidth, reveal.clientHeight) / 2;
     const edge = Math.min(48, radius * .05);

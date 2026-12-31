@@ -36,8 +36,7 @@
 
   function update() {
     pending = 0;
-    const travel = Math.max(1, hero.offsetHeight - window.innerHeight);
-    const p = clamp(-hero.getBoundingClientRect().top / travel);
+    const p = window.heroProgress(hero);
     target = clamp(p / 0.8);
     seek();
     progress.style.width = (p * 100) + '%';
